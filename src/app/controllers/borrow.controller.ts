@@ -8,6 +8,7 @@ export const borrowRouter = express.Router();
 //create new borrow
 borrowRouter.post('/borrow/:bookId', async (req: Request, res: Response) => {
   const { quantity, dueDate } = req.body;
+  console.log(`first ${quantity} ${dueDate}`);
   const { bookId } = req.params;
   const findBook = await Book.findById(bookId);
   const copies = findBook?.copies || 0;

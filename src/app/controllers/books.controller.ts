@@ -59,9 +59,12 @@ bookRouter.get('/books/:id', async (req: Request, res: Response) => {
 });
 
 //update book by id
-bookRouter.put('/edit-book/:id', async (req: Request, res: Response) => {
+bookRouter.patch('/edit-book/:id', async (req: Request, res: Response) => {
   const { id } = req.params;
   const body = req.body;
+  console.log(body, id);
+  const av= await Book.availableQuntity(body.copies);
+  body.available = av;
   const updateBook = await Book.findByIdAndUpdate(id, body, { new: true });
   res.status(201).json({
     success: true,
@@ -71,7 +74,7 @@ bookRouter.put('/edit-book/:id', async (req: Request, res: Response) => {
 });
 
 //delete book by id
-bookRouter.delete('/books/:id', async (req: Request, res: Response) => {
+bookRouter.delete('/delete-book/:id', async (req: Request, res: Response) => {
   const { id } = req.params;
   await Book.findByIdAndDelete(id);
   res.status(201).json({
