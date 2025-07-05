@@ -9,7 +9,6 @@ export const bookRouter = express.Router();
 bookRouter.post('/create-book', async (req: Request, res: Response) => {
   try {
     const body = req.body;
-    console.log(body);
     const book = await Book.create(body);
     res.status(201).json({
       success: true,
